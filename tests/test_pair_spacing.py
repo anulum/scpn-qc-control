@@ -387,7 +387,6 @@ def test_entry_point_reports_inadmissible_inputs(tmp_path: Path) -> None:
         assert refusal["reason"].startswith(reason)
 
 
-@pytest.mark.skipif(not hasattr(os, "mkfifo"), reason="named pipes are not available here")
 def test_entry_point_refuses_a_named_pipe_without_blocking(tmp_path: Path) -> None:
     """A named pipe is not a regular file and is refused at once."""
     fifo = tmp_path / "design.json"

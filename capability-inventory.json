@@ -1,0 +1,35 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "pair-spacing",
+      "evidence": {
+        "coverage_scope": "src/scpn_qc_control",
+        "test_modules": [
+          "tests/test_command.py",
+          "tests/test_pair_spacing.py"
+        ],
+        "validation_anchor": "pair-spacing"
+      },
+      "maturity": "computational_prototype",
+      "module": "scpn_qc_control.pair_spacing",
+      "public_entry_points": [
+        "main",
+        "screen"
+      ],
+      "schema_ids_qualified": [
+        "scpn_qc_control.pair_spacing_report.v1"
+      ]
+    }
+  ],
+  "claims": [],
+  "evidence_maturity": "computational_prototype",
+  "lifecycle": "public_repository",
+  "qualified_owned_schema_ids": [
+    "scpn_qc_control.pair_spacing_report.v1"
+  ],
+  "repository_name": "SCPN-QC-CONTROL",
+  "source_metadata": {
+    "path": "repository-domain.json",
+    "sha256": "5c96726b1265f2400289ece3549f26c56290b82613442230c6e86272572b3b79"
+  }
+}

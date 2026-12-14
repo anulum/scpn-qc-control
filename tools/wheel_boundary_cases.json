@@ -1,0 +1,209 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "screen",
+        "design.json",
+        "mapping.json",
+        "policy.json"
+      ],
+      "exit": 1,
+      "files": {
+        "design.json": "{\n  \"profile\": \"pair-spacing.design.v1\",\n  \"revision\": \"design-r1\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"unit\": \"Hz\",\n  \"nodes\": [\n    {\n      \"node\": \"A\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5000000000,\n      \"half_width_hz\": 5000000\n    },\n    {\n      \"node\": \"B\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5050000000,\n      \"half_width_hz\": 5000000\n    }\n  ]\n}\n",
+        "mapping.json": "{\n  \"profile\": \"pair-spacing.mapping.v1\",\n  \"revision\": \"graph-r1\",\n  \"design_sha256\": \"3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c\",\n  \"policy_sha256\": \"341b90b034b61da5241f5326662e974ea12ff83ab9d71b0e0c7ffd2813989d17\",\n  \"edges\": [\n    [\n      \"A\",\n      \"B\"\n    ]\n  ]\n}\n",
+        "policy.json": "{\n  \"profile\": \"pair-spacing.policy.v1\",\n  \"policy_id\": \"demo-50MHz\",\n  \"gate_family\": \"synthetic-pair\",\n  \"unit\": \"Hz\",\n  \"guard_hz\": 50000000\n}\n"
+      },
+      "name": "screen-possible-conflict",
+      "report": {
+        "design_sha256": "3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c",
+        "mapping_sha256": "5f3e2f130c844e6204196ad20a65fd124d52f9a0ab6d5068f34bec80449c32f4",
+        "policy_sha256": "341b90b034b61da5241f5326662e974ea12ff83ab9d71b0e0c7ffd2813989d17",
+        "profile": "pair-spacing.v1",
+        "rows": [
+          {
+            "guard_hz": 50000000,
+            "maximum_hz": 60000000,
+            "minimum_hz": 40000000,
+            "minimum_margin_hz": -10000000,
+            "nodes": [
+              "A",
+              "B"
+            ],
+            "nominal_hz": 50000000,
+            "status": "possible_conflict",
+            "transitions": [
+              "01",
+              "01"
+            ]
+          }
+        ],
+        "status": "possible_conflict"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "screen",
+        "design.json",
+        "mapping.json",
+        "policy.json"
+      ],
+      "exit": 0,
+      "files": {
+        "design.json": "{\n  \"profile\": \"pair-spacing.design.v1\",\n  \"revision\": \"design-r1\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"unit\": \"Hz\",\n  \"nodes\": [\n    {\n      \"node\": \"A\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5000000000,\n      \"half_width_hz\": 5000000\n    },\n    {\n      \"node\": \"B\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5050000000,\n      \"half_width_hz\": 5000000\n    }\n  ]\n}\n",
+        "mapping.json": "{\n  \"profile\": \"pair-spacing.mapping.v1\",\n  \"revision\": \"graph-r1\",\n  \"design_sha256\": \"3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c\",\n  \"policy_sha256\": \"8ac22ca10bde6ae8374e8b892ef01441d9795a434f701719e522ccac6ad341c9\",\n  \"edges\": [\n    [\n      \"A\",\n      \"B\"\n    ]\n  ]\n}\n",
+        "policy.json": "{\n  \"profile\": \"pair-spacing.policy.v1\",\n  \"policy_id\": \"demo-50MHz\",\n  \"gate_family\": \"synthetic-pair\",\n  \"unit\": \"Hz\",\n  \"guard_hz\": 40000000\n}\n"
+      },
+      "name": "screen-clear",
+      "report": {
+        "rows": [
+          {
+            "guard_hz": 40000000,
+            "maximum_hz": 60000000,
+            "minimum_hz": 40000000,
+            "minimum_margin_hz": 0,
+            "nodes": [
+              "A",
+              "B"
+            ],
+            "nominal_hz": 50000000,
+            "status": "clear",
+            "transitions": [
+              "01",
+              "01"
+            ]
+          }
+        ],
+        "status": "clear"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "screen",
+        "design.json",
+        "mapping.json",
+        "policy.json"
+      ],
+      "exit": 1,
+      "files": {
+        "design.json": "{\n  \"profile\": \"pair-spacing.design.v1\",\n  \"revision\": \"design-r1\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"unit\": \"Hz\",\n  \"nodes\": [\n    {\n      \"node\": \"A\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5000000000,\n      \"half_width_hz\": 5000000\n    },\n    {\n      \"node\": \"B\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5050000000,\n      \"half_width_hz\": 5000000\n    }\n  ]\n}\n",
+        "mapping.json": "{\n  \"profile\": \"pair-spacing.mapping.v1\",\n  \"revision\": \"graph-r1\",\n  \"design_sha256\": \"3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c\",\n  \"policy_sha256\": \"6e3f40265e38264c5f3c07a65615fe33c503fc03634503d18358d945c47db810\",\n  \"edges\": [\n    [\n      \"A\",\n      \"B\"\n    ]\n  ]\n}\n",
+        "policy.json": "{\n  \"profile\": \"pair-spacing.policy.v1\",\n  \"policy_id\": \"demo-50MHz\",\n  \"gate_family\": \"synthetic-pair\",\n  \"unit\": \"Hz\",\n  \"guard_hz\": 60000001\n}\n"
+      },
+      "name": "screen-certain-conflict",
+      "report": {
+        "evidence": "simulated",
+        "status": "certain_conflict",
+        "unit": "Hz"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "screen",
+        "design.json",
+        "mapping.json",
+        "policy.json"
+      ],
+      "exit": 2,
+      "files": {
+        "design.json": "{\n  \"profile\": \"pair-spacing.design.v1\",\n  \"revision\": \"design-r1\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"unit\": \"Hz\",\n  \"nodes\": [\n    {\n      \"node\": \"A\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5000000000,\n      \"half_width_hz\": 5000000\n    },\n    {\n      \"node\": \"B\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5050000000,\n      \"half_width_hz\": 5000000\n    }\n  ]\n}\n ",
+        "mapping.json": "{\n  \"profile\": \"pair-spacing.mapping.v1\",\n  \"revision\": \"graph-r1\",\n  \"design_sha256\": \"3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c\",\n  \"policy_sha256\": \"341b90b034b61da5241f5326662e974ea12ff83ab9d71b0e0c7ffd2813989d17\",\n  \"edges\": [\n    [\n      \"A\",\n      \"B\"\n    ]\n  ]\n}\n",
+        "policy.json": "{\n  \"profile\": \"pair-spacing.policy.v1\",\n  \"policy_id\": \"demo-50MHz\",\n  \"gate_family\": \"synthetic-pair\",\n  \"unit\": \"Hz\",\n  \"guard_hz\": 50000000\n}\n"
+      },
+      "name": "screen-stale-digest",
+      "report": {
+        "reason": "mapping refers to different design or policy bytes",
+        "status": "inadmissible"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "screen",
+        "design.json",
+        "mapping.json",
+        "policy.json"
+      ],
+      "exit": 2,
+      "files": {
+        "design.json": "{\n  \"profile\": \"pair-spacing.design.v2\",\n  \"revision\": \"design-r1\",\n  \"permissions_ref\": \"synthetic-example\",\n  \"unit\": \"Hz\",\n  \"nodes\": [\n    {\n      \"node\": \"A\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5000000000,\n      \"half_width_hz\": 5000000\n    },\n    {\n      \"node\": \"B\",\n      \"transition\": \"01\",\n      \"frequency_hz\": 5050000000,\n      \"half_width_hz\": 5000000\n    }\n  ]\n}\n",
+        "mapping.json": "{\n  \"profile\": \"pair-spacing.mapping.v1\",\n  \"revision\": \"graph-r1\",\n  \"design_sha256\": \"3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c\",\n  \"policy_sha256\": \"341b90b034b61da5241f5326662e974ea12ff83ab9d71b0e0c7ffd2813989d17\",\n  \"edges\": [\n    [\n      \"A\",\n      \"B\"\n    ]\n  ]\n}\n",
+        "policy.json": "{\n  \"profile\": \"pair-spacing.policy.v1\",\n  \"policy_id\": \"demo-50MHz\",\n  \"gate_family\": \"synthetic-pair\",\n  \"unit\": \"Hz\",\n  \"guard_hz\": 50000000\n}\n"
+      },
+      "name": "screen-other-profile",
+      "report": {
+        "reason": "unsupported design profile",
+        "status": "inadmissible"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "screen",
+        "design.json",
+        "mapping.json",
+        "policy.json"
+      ],
+      "exit": 2,
+      "files": {
+        "mapping.json": "{\n  \"profile\": \"pair-spacing.mapping.v1\",\n  \"revision\": \"graph-r1\",\n  \"design_sha256\": \"3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c\",\n  \"policy_sha256\": \"341b90b034b61da5241f5326662e974ea12ff83ab9d71b0e0c7ffd2813989d17\",\n  \"edges\": [\n    [\n      \"A\",\n      \"B\"\n    ]\n  ]\n}\n",
+        "policy.json": "{\n  \"profile\": \"pair-spacing.policy.v1\",\n  \"policy_id\": \"demo-50MHz\",\n  \"gate_family\": \"synthetic-pair\",\n  \"unit\": \"Hz\",\n  \"guard_hz\": 50000000\n}\n"
+      },
+      "name": "screen-missing-input",
+      "report": {
+        "reason": "cannot open or read input",
+        "status": "inadmissible"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "invalid-invocation",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "propose",
+        "action"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "unknown-group",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    },
+    {
+      "argv": [
+        "scpn-qc-control",
+        "pair-spacing",
+        "admit",
+        "x"
+      ],
+      "exit": 4,
+      "files": {},
+      "name": "other-action",
+      "report": {
+        "code": "invalid_arguments",
+        "status": "invalid_invocation"
+      }
+    }
+  ]
+}

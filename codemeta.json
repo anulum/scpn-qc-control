@@ -1,0 +1,33 @@
+{
+  "@context": "https://w3id.org/codemeta/3.0",
+  "author": [
+    {
+      "affiliation": {
+        "name": "ANULUM",
+        "type": "Organization"
+      },
+      "email": "protoscience@anulum.li",
+      "familyName": "Šotek",
+      "givenName": "Miroslav",
+      "id": "https://orcid.org/0009-0009-3560-0851",
+      "type": "Person"
+    }
+  ],
+  "codeRepository": "https://github.com/anulum/scpn-qc-control",
+  "description": "Repository validation tooling, design and a first computational prototype (a screen of the frequency spacing of coupled pairs under bounded uncertainty) for a quantum device control package: state estimates, latency-constrained action proposals, separate operator admission and design screens on declared device parameters. No actuation route is provided.",
+  "developmentStatus": "https://www.repostatus.org/#concept",
+  "issueTracker": "https://github.com/anulum/scpn-qc-control/issues",
+  "keywords": [
+    "quantum control",
+    "feedback policies",
+    "frequency collisions",
+    "device co-design"
+  ],
+  "license": "https://spdx.org/licenses/AGPL-3.0-or-later",
+  "name": "SCPN QC Control",
+  "programmingLanguage": [
+    "Python"
+  ],
+  "type": "SoftwareSourceCode",
+  "url": "https://anulum.li/"
+}

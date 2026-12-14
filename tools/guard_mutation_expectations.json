@@ -1,0 +1,71 @@
+{
+ "description": "Hand-written decision guards per module, from reading the source; independent of the tool's own enumeration.",
+ "modules": [
+  {
+   "guards": [
+    {
+     "count": 2,
+     "function": "main",
+     "kind": "return"
+    }
+   ],
+   "path": "src/scpn_qc_control/command.py",
+   "tests": [
+    "tests/test_command.py"
+   ]
+  },
+  {
+   "guards": [
+    {
+     "count": 1,
+     "function": "_unique",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "_fields",
+     "kind": "raise"
+    },
+    {
+     "count": 2,
+     "function": "_document",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "_identifier",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "_hz",
+     "kind": "raise"
+    },
+    {
+     "count": 3,
+     "function": "_nodes",
+     "kind": "raise"
+    },
+    {
+     "count": 3,
+     "function": "_edges",
+     "kind": "raise"
+    },
+    {
+     "count": 2,
+     "function": "screen",
+     "kind": "raise"
+    },
+    {
+     "count": 1,
+     "function": "_read",
+     "kind": "raise"
+    }
+   ],
+   "path": "src/scpn_qc_control/pair_spacing.py",
+   "tests": [
+    "tests/test_pair_spacing.py"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# SCPN-QC-CONTROL — command tests
+"""Tests of the ``scpn-qc-control`` command dispatch."""
+
+from __future__ import annotations
+
+import io
+import json
+from pathlib import Path
+
+import pytest
+
+from scpn_qc_control import __version__, pair_spacing
+from scpn_qc_control.command import main
+
+EX = Path(__file__).resolve().parents[1] / "examples/pair-spacing"
+ARGUMENTS = [str(EX / name) for name in ("design.json", "mapping.json", "policy.json")]
+_INVALID = '{"code": "invalid_arguments", "status": "invalid_invocation"}\n'
+
+
+def _run(arguments: list[str]) -> tuple[int, str]:
+    stream = io.StringIO()
+    return main(arguments, output=stream), stream.getvalue()
+
+
+def test_package_declares_its_development_version() -> None:
+    """The package identity carries the first development version."""
+    assert __version__ == "0.1.0.dev0"
+
+
+def test_group_passes_its_arguments_unchanged() -> None:
+    """The pair-spacing group prints exactly what the capability's own entry point prints."""
+    direct = io.StringIO()
+    assert pair_spacing.main(ARGUMENTS, output=direct) == 1
+    assert _run(["pair-spacing", "screen", *ARGUMENTS]) == (1, direct.getvalue())
+
+
+def test_group_refusal_keeps_its_exit_code(tmp_path: Path) -> None:
+    """A group's own refusal passes through with its report and exit code."""
+    code, text = _run(["pair-spacing", "screen", str(tmp_path / "absent.json"), *ARGUMENTS[1:]])
+    assert (code, json.loads(text)) == (
+        2,
+        {"status": "inadmissible", "reason": "cannot open or read input"},
+    )
+
+
+@pytest.mark.parametrize(
+    "arguments",
+    [
+        [],
+        ["unknown"],
+        ["pair-spacing"],
+        ["pair-spacing", "propose", "x"],
+        ["screen", "pair-spacing"],
+        ["--help", "pair-spacing"],
+    ],
+)
+def test_unknown_group_or_action_is_an_invalid_invocation(arguments: list[str]) -> None:
+    """No group, an unknown group or another action exits 4 with a JSON report."""
+    assert _run(arguments) == (4, _INVALID)
+
+
+@pytest.mark.parametrize("flag", ["--help", "-h"])
+def test_help_lists_the_group(flag: str) -> None:
+    """Help names the group with its action and exits zero."""
+    code, text = _run([flag])
+    assert code == 0
+    assert "pair-spacing  screen DESIGN MAPPING POLICY" in text
+
+
+def test_command_defaults_to_the_process_arguments(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Without arguments the command reads the process arguments and standard output."""
+    monkeypatch.setattr("sys.argv", ["scpn-qc-control", "--help"])
+    assert main() == 0
+    assert capsys.readouterr().out.startswith("usage: scpn-qc-control GROUP ACTION ARGUMENTS\n")

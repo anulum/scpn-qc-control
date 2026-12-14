@@ -1,0 +1,20 @@
+{
+  "profile": "pair-spacing.design.v1",
+  "revision": "design-r1",
+  "permissions_ref": "synthetic-example",
+  "unit": "Hz",
+  "nodes": [
+    {
+      "node": "A",
+      "transition": "01",
+      "frequency_hz": 5000000000,
+      "half_width_hz": 5000000
+    },
+    {
+      "node": "B",
+      "transition": "01",
+      "frequency_hz": 5050000000,
+      "half_width_hz": 5000000
+    }
+  ]
+}

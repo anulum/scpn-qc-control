@@ -1,0 +1,12 @@
+{
+  "profile": "pair-spacing.mapping.v1",
+  "revision": "graph-r1",
+  "design_sha256": "3d9934227de686d03f1c54a5221f884b4ca76f0d8e178837ff56387daa0a0b3c",
+  "policy_sha256": "341b90b034b61da5241f5326662e974ea12ff83ab9d71b0e0c7ffd2813989d17",
+  "edges": [
+    [
+      "A",
+      "B"
+    ]
+  ]
+}

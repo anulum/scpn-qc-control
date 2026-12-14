@@ -1,0 +1,52 @@
+{
+  "capabilities": [
+    {
+      "capability_id": "pair-spacing",
+      "evidence": {
+        "coverage_scope": "src/scpn_qc_control",
+        "test_modules": [
+          "tests/test_command.py",
+          "tests/test_pair_spacing.py"
+        ],
+        "validation_anchor": "pair-spacing"
+      },
+      "maturity": "computational_prototype",
+      "module": "scpn_qc_control.pair_spacing",
+      "public_entry_points": [
+        "main",
+        "screen"
+      ],
+      "schema_ids_qualified": [
+        "scpn_qc_control.pair_spacing_report.v1"
+      ]
+    }
+  ],
+  "claims": [],
+  "domain_runtime_dependencies": [],
+  "evidence_maturity": "computational_prototype",
+  "lifecycle": "public_repository",
+  "owner_group": "SCPN-QUANTUM-COMPUTING-SYSTEMS",
+  "planned_owned_schema_ids": [
+    "scpn_qc_control.pair_spacing_report.v1",
+    "scpn_qc_control.state_estimate.v1",
+    "scpn_qc_control.action_proposal.v1",
+    "scpn_qc_control.admission_record.v1"
+  ],
+  "public_remote": "https://github.com/anulum/scpn-qc-control",
+  "qualified_owned_schema_ids": [
+    "scpn_qc_control.pair_spacing_report.v1"
+  ],
+  "repository_name": "SCPN-QC-CONTROL",
+  "tooling_python": {
+    "actual_version": "3.13.16",
+    "design_baseline": "3.13",
+    "development_lock_sha256": "6c0d7ff675005034077526c0eb07e321827146c302171f4f821bfc29de5ee03a",
+    "supported_range": ">=3.13.16,<3.14"
+  },
+  "validation_profile": {
+    "id": "gotm.enterprise-repository-tier0.local-scaffold",
+    "profile_sha256": "f453a70eae008c41f8d26a1f495ec3636f64739bcedb9caac0bdf8774300905c",
+    "revision": "2026-10-04",
+    "standard_sha256": "8421674a61444474447fad2f4d2bfc54dc5a1ea12ae988785e57dbcab385938c"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "$id": "scpn_qc_control.pair_spacing_report.v1",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The pair-spacing.v1 report written by scpn_qc_control.pair_spacing: the worst-case frequency spacing of each declared coupled pair against one guard, with the SHA-256 digests of the exact design, mapping and policy bytes. Rules beyond this schema, enforced by the screen: the mapping names the design and policy digests; the two node identifiers of a row are sorted and the rows are sorted; minimum_hz and maximum_hz bound the absolute separation under independent half-widths; minimum_margin_hz is minimum_hz minus guard_hz; a row is clear when minimum_hz is at least the guard, a certain conflict when maximum_hz is below it and a possible conflict otherwise; the report's status is the most severe row. All frequencies are exact integers in Hz.",
+  "properties": {
+    "design_revision": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+      "type": "string"
+    },
+    "design_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "evidence": {
+      "const": "simulated"
+    },
+    "gate_family": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+      "type": "string"
+    },
+    "mapping_revision": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+      "type": "string"
+    },
+    "mapping_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "permissions_ref": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+      "type": "string"
+    },
+    "policy_id": {
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+      "type": "string"
+    },
+    "policy_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "producer_version": {
+      "const": "1"
+    },
+    "profile": {
+      "const": "pair-spacing.v1"
+    },
+    "rows": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "guard_hz": {
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maximum_hz": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minimum_hz": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "minimum_margin_hz": {
+            "maximum": 9007199254740991,
+            "minimum": -9007199254740991,
+            "type": "integer"
+          },
+          "nodes": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          },
+          "nominal_hz": {
+            "maximum": 9007199254740991,
+            "minimum": 0,
+            "type": "integer"
+          },
+          "status": {
+            "enum": [
+              "certain_conflict",
+              "clear",
+              "possible_conflict"
+            ]
+          },
+          "transitions": {
+            "items": {
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
+              "type": "string"
+            },
+            "maxItems": 2,
+            "minItems": 2,
+            "type": "array"
+          }
+        },
+        "required": [
+          "guard_hz",
+          "maximum_hz",
+          "minimum_hz",
+          "minimum_margin_hz",
+          "nodes",
+          "nominal_hz",
+          "status",
+          "transitions"
+        ],
+        "type": "object"
+      },
+      "maxItems": 16384,
+      "minItems": 1,
+      "type": "array"
+    },
+    "status": {
+      "enum": [
+        "certain_conflict",
+        "clear",
+        "possible_conflict"
+      ]
+    },
+    "unit": {
+      "const": "Hz"
+    }
+  },
+  "required": [
+    "design_revision",
+    "design_sha256",
+    "evidence",
+    "gate_family",
+    "mapping_revision",
+    "mapping_sha256",
+    "permissions_ref",
+    "policy_id",
+    "policy_sha256",
+    "producer_version",
+    "profile",
+    "rows",
+    "status",
+    "unit"
+  ],
+  "type": "object"
+}

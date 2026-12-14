@@ -1,0 +1,7 @@
+{
+  "profile": "pair-spacing.policy.v1",
+  "policy_id": "demo-50MHz",
+  "gate_family": "synthetic-pair",
+  "unit": "Hz",
+  "guard_hz": 50000000
+}

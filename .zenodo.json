@@ -1,0 +1,19 @@
+{
+  "creators": [
+    {
+      "affiliation": "ANULUM",
+      "name": "Šotek, Miroslav",
+      "orcid": "0009-0009-3560-0851"
+    }
+  ],
+  "description": "Repository validation tooling, design and a first computational prototype (a screen of the frequency spacing of coupled pairs under bounded uncertainty) for a quantum device control package: state estimates, latency-constrained action proposals, separate operator admission and design screens on declared device parameters. No actuation route is provided.",
+  "keywords": [
+    "quantum control",
+    "feedback policies",
+    "frequency collisions",
+    "device co-design"
+  ],
+  "license": "AGPL-3.0-or-later",
+  "title": "SCPN QC Control",
+  "upload_type": "software"
+}

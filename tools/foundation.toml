@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Commercial license available
+# © Concepts 1996–2026 Miroslav Šotek. All rights reserved.
+# © Code 2020–2026 Miroslav Šotek. All rights reserved.
+# ORCID: 0009-0009-3560-0851
+# Contact: www.anulum.li | protoscience@anulum.li
+# SCPN-QC-CONTROL — repository facts of the shared foundation tools
+
+[repository]
+name = "SCPN-QC-CONTROL"
+scope = "implemented_capability"
+code_paths = ["src", "tools", "tests"]
+
+[schedule]
+scorecard_cron = "8 4 * * 1"
+
+[pins]
+"dependency-provenance.json" = "f8769a7ba5cf9aedaceba7410e6ababb247b864ff41c9066b28a2ec3bd0a35dc"
+"native-tool-provenance.json" = "d09c145ec7eccfe5440f338216e28e361a78c9e78d7862c881392764ad5a0fc2"
+"workflow-provenance.json" = "ff745100b1b95b493c117692eaa8bf827f3495acb322fb9d2372ce6b1eacf6d3"
+
+[sizes]
+"native-tool-provenance.json" = 8250

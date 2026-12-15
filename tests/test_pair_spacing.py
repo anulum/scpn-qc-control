@@ -24,6 +24,7 @@ from typing import Any
 
 import pytest
 from jsonschema import Draft202012Validator
+from jsonschema.protocols import Validator
 
 from scpn_qc_control import pair_spacing
 from scpn_qc_control.pair_spacing import MAX_BYTES, MAX_HZ, SCHEMA_ID, main, screen
@@ -418,7 +419,7 @@ def test_module_runs_as_a_script(
     assert json.loads(capsys.readouterr().out)["profile"] == "pair-spacing.v1"
 
 
-def _validator() -> Draft202012Validator:
+def _validator() -> Validator:
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     Draft202012Validator.check_schema(schema)
     assert schema["$id"] == SCHEMA_ID
@@ -464,7 +465,7 @@ def test_every_report_satisfies_the_schema() -> None:
         {"extra": 1},
     ],
 )
-def test_the_schema_refuses_a_changed_report(change: dict[str, object]) -> None:
+def test_the_schema_refuses_a_changed_report(change: dict[str, Any]) -> None:
     """A report with a changed constant, format or field does not satisfy the schema."""
     report = _screen()
     assert list(_validator().iter_errors({**report, **change})) != []
@@ -485,7 +486,7 @@ def test_the_schema_refuses_a_changed_report(change: dict[str, object]) -> None:
         {"note": "x"},
     ],
 )
-def test_the_schema_refuses_a_changed_row(change: dict[str, object]) -> None:
+def test_the_schema_refuses_a_changed_row(change: dict[str, Any]) -> None:
     """A row with a changed shape, bound or field does not satisfy the schema."""
     report = _screen()
     report["rows"] = [{**report["rows"][0], **change}]

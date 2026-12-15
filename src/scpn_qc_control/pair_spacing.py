@@ -19,7 +19,7 @@ import sys
 from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TextIO
+from typing import TextIO, TypeIs
 
 __all__ = ["main", "screen"]
 
@@ -40,13 +40,26 @@ def _unique(pairs: list[tuple[str, object]]) -> dict[str, object]:
     return result
 
 
+def _is_object(value: object) -> TypeIs[dict[str, object]]:
+    """Return whether ``value`` is a JSON object.
+
+    JSON parsing gives every key of an object as a string, so only the container is checked.
+    """
+    return isinstance(value, dict)
+
+
+def _is_array(value: object) -> TypeIs[list[object]]:
+    """Return whether ``value`` is a JSON array."""
+    return isinstance(value, list)
+
+
 def _fields(value: object, keys: str) -> dict[str, object]:
-    if not isinstance(value, dict) or value.keys() != set(keys.split()):
+    if not _is_object(value) or value.keys() != set(keys.split()):
         raise ValueError(f"expected fields: {keys}")
     return value
 
 
-def _document(raw: bytes, kind: str, keys: str) -> dict[str, object]:
+def _document(raw: object, kind: str, keys: str) -> dict[str, object]:
     if not isinstance(raw, bytes) or len(raw) > MAX_BYTES:
         raise ValueError("expected at most 1 MiB of original document bytes")
     try:
@@ -79,7 +92,7 @@ class _Transition:
 
 
 def _nodes(value: object) -> dict[str, _Transition]:
-    if not isinstance(value, list) or not 2 <= len(value) <= 4096:
+    if not _is_array(value) or not 2 <= len(value) <= 4096:
         raise ValueError("expected 2 to 4096 nodes")
     result: dict[str, _Transition] = {}
     for item in value:
@@ -97,11 +110,11 @@ def _nodes(value: object) -> dict[str, _Transition]:
 
 
 def _edges(value: object, nodes: dict[str, _Transition]) -> list[tuple[str, str]]:
-    if not isinstance(value, list) or not 1 <= len(value) <= 16384:
+    if not _is_array(value) or not 1 <= len(value) <= 16384:
         raise ValueError("expected 1 to 16384 edges")
-    edges = set()
+    edges: set[tuple[str, str]] = set()
     for item in value:
-        if not isinstance(item, list) or len(item) != 2:
+        if not _is_array(item) or len(item) != 2:
             raise ValueError("expected a pair of node IDs")
         a, b = sorted(_identifier(node) for node in item)
         if a == b or a not in nodes or b not in nodes or (a, b) in edges:
@@ -128,6 +141,26 @@ def screen(design: bytes, mapping: bytes, policy: bytes) -> dict[str, object]:
     ------
     ValueError
         A document, quantity, graph identity or digest fails admission.
+
+    Examples
+    --------
+    Two transitions 50 MHz apart, each known within 5 MHz, screened against a 40 MHz guard:
+
+    >>> import hashlib, json
+    >>> nodes = [
+    ...     {"node": "A", "transition": "01", "frequency_hz": 5_000_000_000, "half_width_hz": 5_000_000},
+    ...     {"node": "B", "transition": "01", "frequency_hz": 5_050_000_000, "half_width_hz": 5_000_000},
+    ... ]
+    >>> design = json.dumps({"profile": "pair-spacing.design.v1", "revision": "r1",
+    ...     "permissions_ref": "example", "unit": "Hz", "nodes": nodes}).encode()
+    >>> policy = json.dumps({"profile": "pair-spacing.policy.v1", "policy_id": "p1",
+    ...     "gate_family": "g1", "unit": "Hz", "guard_hz": 40_000_000}).encode()
+    >>> mapping = json.dumps({"profile": "pair-spacing.mapping.v1", "revision": "m1",
+    ...     "design_sha256": hashlib.sha256(design).hexdigest(),
+    ...     "policy_sha256": hashlib.sha256(policy).hexdigest(), "edges": [["B", "A"]]}).encode()
+    >>> report = screen(design, mapping, policy)
+    >>> report["status"], report["rows"][0]["nodes"], report["rows"][0]["minimum_margin_hz"]
+    ('clear', ['A', 'B'], 0)
     """
     device = _document(design, "design", "revision permissions_ref unit nodes")
     graph = _document(mapping, "mapping", "revision design_sha256 policy_sha256 edges")
@@ -147,7 +180,7 @@ def screen(design: bytes, mapping: bytes, policy: bytes) -> dict[str, object]:
     nodes = _nodes(device["nodes"])
     severity = ("clear", "possible_conflict", "certain_conflict")
     worst = 0
-    rows = []
+    rows: list[dict[str, object]] = []
     for a, b in _edges(graph["edges"], nodes):
         first, second = nodes[a], nodes[b]
         distance = abs(first.frequency - second.frequency)

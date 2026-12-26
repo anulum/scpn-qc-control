@@ -15,7 +15,7 @@ code_paths = ["src", "tools", "tests"]
 scorecard_cron = "8 4 * * 1"
 
 [pins]
-"dependency-provenance.json" = "3a4cb24a79711f361c21e8315dc0e2a36ab5cd3c5a423985fef421aa443fb20e"
+"dependency-provenance.json" = "e84ff9d187000b661149774283c0c18b165af4c8eeafd3d10f8420b95a7a1017"
 "native-tool-provenance.json" = "5f65dd0978f8c8eb0d190b84b909cf00b3b73c87c7db7aa435a414b406488441"
 "workflow-provenance.json" = "81aeb2905caebc9c9a2ea0689e108fda1b1b281bef0a2f7bc4eab019286533ff"
 

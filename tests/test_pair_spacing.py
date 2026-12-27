@@ -16,7 +16,7 @@ import itertools
 import json
 import os
 import re
-import runpy
+import subprocess
 import sys
 from importlib import resources
 from pathlib import Path
@@ -26,10 +26,13 @@ import pytest
 from jsonschema import Draft202012Validator
 from jsonschema.protocols import Validator
 
-from scpn_qc_control import pair_spacing
 from scpn_qc_control.pair_spacing import MAX_BYTES, MAX_HZ, SCHEMA_ID, main, screen
 
 ROOT = Path(__file__).resolve().parents[1]
+COVERED = [
+    *(sys.executable, "-m", "coverage", "run"),
+    *("--branch", "--parallel-mode", "--source=src"),
+]
 EX = ROOT / "examples/pair-spacing"
 FILES = ("design.json", "mapping.json", "policy.json")
 PATHS = [str(EX / name) for name in FILES]
@@ -225,6 +228,13 @@ def test_document_size_limit_is_exact() -> None:
             screen(document, mapping, guard)
 
 
+def test_an_integer_beyond_the_reader_is_named() -> None:
+    """A number with more digits than the interpreter converts has a reason of its own."""
+    _, graph, guard = _bound(DESIGN, MAPPING, POLICY)
+    with pytest.raises(ValueError, match="^JSON integer has too many digits$"):
+        screen(b'{"revision": ' + b"9" * 5000 + b"}", graph, guard)
+
+
 @pytest.mark.parametrize("raw", [b"\xff", b"{", b"[" * 200_000])
 def test_malformed_json_is_refused(raw: bytes) -> None:
     """Invalid UTF-8, truncated JSON and runaway nesting are refused."""
@@ -407,16 +417,19 @@ def test_entry_point_needs_three_files(capsys: pytest.CaptureFixture[str]) -> No
     assert "scpn-qc-control pair-spacing screen" in capsys.readouterr().err
 
 
-def test_module_runs_as_a_script(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """``python -m scpn_qc_control.pair_spacing`` exits with the entry point's code."""
-    monkeypatch.setattr(sys, "argv", ["pair_spacing", *PATHS])
-    monkeypatch.delitem(sys.modules, pair_spacing.__name__)
-    with pytest.raises(SystemExit) as raised:
-        runpy.run_module(pair_spacing.__name__, run_name="__main__")
-    assert raised.value.code == 1
-    assert json.loads(capsys.readouterr().out)["profile"] == "pair-spacing.v1"
+def test_module_runs_as_a_script() -> None:
+    """``python -m scpn_qc_control.pair_spacing`` reads its process arguments and exits with the entry point's code."""
+    result = subprocess.run(
+        [*COVERED, "-m", "scpn_qc_control.pair_spacing", *PATHS],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": str(ROOT / "src")},
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    assert result.returncode == 1, result.stderr
+    assert json.loads(result.stdout)["profile"] == "pair-spacing.v1"
 
 
 def _validator() -> Validator:

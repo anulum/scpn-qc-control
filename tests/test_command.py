@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import io
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -18,7 +21,12 @@ import pytest
 from scpn_qc_control import __version__, pair_spacing
 from scpn_qc_control.command import main
 
-EX = Path(__file__).resolve().parents[1] / "examples/pair-spacing"
+ROOT = Path(__file__).resolve().parents[1]
+COVERED = [
+    *(sys.executable, "-m", "coverage", "run"),
+    *("--branch", "--parallel-mode", "--source=src"),
+]
+EX = ROOT / "examples/pair-spacing"
 ARGUMENTS = [str(EX / name) for name in ("design.json", "mapping.json", "policy.json")]
 _INVALID = '{"code": "invalid_arguments", "status": "invalid_invocation"}\n'
 
@@ -73,10 +81,20 @@ def test_help_lists_the_group(flag: str) -> None:
     assert "pair-spacing  screen DESIGN MAPPING POLICY" in text
 
 
-def test_command_defaults_to_the_process_arguments(
-    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
-) -> None:
-    """Without arguments the command reads the process arguments and standard output."""
-    monkeypatch.setattr("sys.argv", ["scpn-qc-control", "--help"])
-    assert main() == 0
-    assert capsys.readouterr().out.startswith("usage: scpn-qc-control GROUP ACTION ARGUMENTS\n")
+def test_command_reads_the_arguments_and_output_of_its_process(tmp_path: Path) -> None:
+    """An entry script like the installed command's reads a real process's arguments and output."""
+    script = tmp_path / "scpn-qc-control"
+    script.write_text(
+        "import sys\n\nfrom scpn_qc_control.command import main\n\nsys.exit(main())\n"
+    )
+    result = subprocess.run(
+        [*COVERED, str(script), "--help"],
+        cwd=ROOT,
+        env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1", "PYTHONPATH": str(ROOT / "src")},
+        capture_output=True,
+        text=True,
+        timeout=300,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.startswith("usage: scpn-qc-control GROUP ACTION ARGUMENTS\n")

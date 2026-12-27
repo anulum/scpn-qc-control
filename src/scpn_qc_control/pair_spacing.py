@@ -59,11 +59,19 @@ def _fields(value: object, keys: str) -> dict[str, object]:
     return value
 
 
+def _integer(digits: str) -> int:
+    # The interpreter refuses to convert very long numbers with a text of its own.
+    try:
+        return int(digits)
+    except ValueError:
+        raise ValueError("JSON integer has too many digits") from None
+
+
 def _document(raw: object, kind: str, keys: str) -> dict[str, object]:
     if not isinstance(raw, bytes) or len(raw) > MAX_BYTES:
         raise ValueError("expected at most 1 MiB of original document bytes")
     try:
-        value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique)
+        value = json.loads(raw.decode("utf-8"), object_pairs_hook=_unique, parse_int=_integer)
     except (UnicodeError, json.JSONDecodeError, RecursionError) as exc:
         raise ValueError("invalid UTF-8 JSON document") from exc
     doc = _fields(value, "profile " + keys)
